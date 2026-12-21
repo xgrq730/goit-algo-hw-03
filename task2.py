@@ -2,7 +2,6 @@ import random
 
 
 def get_numbers_ticket(min, max, quantity):
-    # проверка что параметры норм иначе пустой список
     if not (isinstance(min, int) and isinstance(max, int) and isinstance(quantity, int)):
         return []
     if min < 1 or max > 1000 or min > max:
@@ -10,7 +9,6 @@ def get_numbers_ticket(min, max, quantity):
     if quantity < 1 or quantity > max - min + 1:
         return []
 
-    # sample сам дает без повторов
     numbers = random.sample(range(min, max + 1), quantity)
     return sorted(numbers)
 
