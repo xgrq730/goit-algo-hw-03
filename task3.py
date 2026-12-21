@@ -2,12 +2,10 @@ import re
 
 
 def normalize_phone(phone_number):
-    # выкидываем все кроме цифр и плюса
     phone = re.sub(r"[^\d+]", "", phone_number.strip())
 
     if phone.startswith("+"):
         return phone
-    # если 380 то просто плюс иначе +38
     if phone.startswith("380"):
         return "+" + phone
     return "+38" + phone
